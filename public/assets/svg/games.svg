@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="29" />
+
+    <!-- Dartboard with dart (top-left) -->
+    <circle cx="22.5" cy="23" r="6.5" />
+    <circle cx="22.5" cy="23" r="1.4" fill="#000" stroke="none" />
+    <line x1="22.5" y1="23" x2="28.5" y2="17" stroke-width="2" />
+
+    <!-- Playing card with diamond pip (top-right) -->
+    <rect x="35.5" y="16" width="11" height="14" rx="2" />
+    <polygon points="41,20 43.2,23 41,26 38.8,23" fill="#000" stroke="none" />
+
+    <!-- Table tennis paddle and ball (bottom-left) -->
+    <ellipse cx="21.5" cy="40" rx="5.5" ry="4.8" transform="rotate(-35 21.5 40)" />
+    <line x1="24.8" y1="43.8" x2="28" y2="48" />
+    <circle cx="28.5" cy="36.5" r="1.6" fill="#000" stroke="none" />
+
+    <!-- Board-game die (bottom-right) -->
+    <rect x="35" y="36" width="12" height="12" rx="2.5" />
+    <circle cx="38.5" cy="39.5" r="1" fill="#000" stroke="none" />
+    <circle cx="41" cy="42" r="1" fill="#000" stroke="none" />
+    <circle cx="43.5" cy="44.5" r="1" fill="#000" stroke="none" />
+</svg>

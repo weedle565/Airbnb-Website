@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="32" height="32" fill="none">
+    <circle cx="120" cy="120" r="96" stroke="#FFFFFF" stroke-width="8" />
+
+    <!-- Leaves -->
+    <g fill="#71AA34 ">
+        <circle cx="120" cy="84" r="24" />
+        <circle cx="96" cy="100" r="19" />
+        <circle cx="144" cy="100" r="19" />
+        <circle cx="104" cy="82" r="16" />
+        <circle cx="136" cy="82" r="16" />
+    </g>
+
+    <!-- trunk -->
+    <g stroke="#a5633c" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M120 172 L120 102" stroke-width="9" />
+        <path d="M120 132 L102 114" stroke-width="5" />
+        <path d="M120 124 L138 108" stroke-width="5" />
+        <path d="M92 172 L148 172" stroke-width="6" />
+    </g>
+</svg>

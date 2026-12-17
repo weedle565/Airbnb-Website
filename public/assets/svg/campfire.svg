@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+    <!-- Outer circle -->
+    <circle cx="64" cy="64" r="54" stroke="#FFFFFF" stroke-width="6" />
+
+    <!-- Small flame centered inside -->
+    <path d="M64 31C64 31 46 49 46 64C46 73.941 54.059 82 64 82C73.941 82 82 73.941 82 64C82 54.5 75.5 47 71.5 43C70.8 48 67.5 50.5 64.5 50.5C66.5 44 65.3 36.5 64 31Z" fill="#d60000" />
+
+    <!-- Crossed logs -->
+    <rect x="38" y="86" width="52" height="6" rx="3" transform="rotate(-12 64 89)" fill="#a5633c" />
+    <rect x="38" y="86" width="52" height="6" rx="3" transform="rotate(12 64 89)" fill="#a5633c" />
+</svg>
