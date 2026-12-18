@@ -68,24 +68,23 @@ export default function RoomsPage() {
             </FadeInOnScroll>
 
             <span className='flex sm:hidden w-full max-w-6xl px-4 mt-4 items-center justify-center flex-wrap gap-x-4 gap-y-2 text-lg italic text-[#3A2E25]'>
-    <span className='flex items-center gap-1.5'>
-        <img src='/assets/svg/guests-black.svg' alt='' aria-hidden='true' className='w-5 h-5' />
-        8 Guests
-    </span>
-    <span className='flex items-center gap-1.5'>
-        <img src='/assets/svg/bed-black.svg' alt='' aria-hidden='true' className='w-5 h-5' />
-        4 Bedrooms
-    </span>
-    <span className='flex items-center gap-1.5'>
-        <img src='/assets/svg/bathroom.svg' alt='' aria-hidden='true' className='w-5 h-5' />
-        4 Bathrooms
-    </span>
-</span>
+                <span className='flex items-center gap-1.5'>
+                    <img src='/assets/svg/guests-black.svg' alt='' aria-hidden='true' className='w-5 h-5' />
+                    8 Guests
+                </span>
+                <span className='flex items-center gap-1.5'>
+                    <img src='/assets/svg/bed-black.svg' alt='' aria-hidden='true' className='w-5 h-5' />
+                    4 Bedrooms
+                </span>
+                <span className='flex items-center gap-1.5'>
+                    <img src='/assets/svg/bathroom.svg' alt='' aria-hidden='true' className='w-5 h-5' />
+                    4 Bathrooms
+                </span>
+            </span>
 
             <DividingLine/>
 
-            <FadeInOnScroll className="w-full max-w-6xl px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-8">
-                {propertyFeatures.map((feature) => (
+            <FadeInOnScroll className="w-screen max-w-4xl mx-auto px-8 pt-14 pb-6 md:pt-20 md:pb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-stretch">                {propertyFeatures.map((feature) => (
                     <InformationGridComponent
                         key={feature.title}
                         {...feature}
@@ -95,9 +94,7 @@ export default function RoomsPage() {
 
             <DividingLine/>
 
-            <DividingLine/>
-
-            <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 sm:grid-cols-2 gap-8 py-16">
+            <FadeInOnScroll className="w-full max-w-6xl px-12 grid grid-cols-1 sm:grid-cols-2 gap-8 py-16">
                 <img
                     src="/assets/images/image18.webp"
                     alt="Spacious property interior"
@@ -129,7 +126,7 @@ export default function RoomsPage() {
 
             <DividingLine/>
 
-            <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pt-5">
+            <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 pb-8">
                 <DownwardsGridsComponent image='/assets/images/image13.webp' title='Kitchen' subs='Perfect well equipped kitchen'/>
                 <DownwardsGridsComponent image='/assets/images/image10.webp' title='Living Space' subs='The perfect relaxation spot' />
                 <DownwardsGridsComponent image='/assets/images/image11.webp' title='Dining' subs='Perfect for feasting' />
