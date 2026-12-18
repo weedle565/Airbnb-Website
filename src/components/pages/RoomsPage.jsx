@@ -56,7 +56,7 @@ export default function RoomsPage() {
 
             <FadeInOnScroll className='relative flex mt-[3vh] justify-center pt-4'>
 
-                <img src='/assets/images/image17.webp' alt='Wine in front of the lit fireplace' className=' w-[120vh] h-auto shrink-0 object-contain rounded-lg'/>
+                <img src='/assets/images/image17.webp' alt='Wine in front of the lit fireplace' loading='eager' className=' w-[120vh] h-auto shrink-0 object-contain rounded-lg'/>
                 <div className='absolute inset-0 text-center flex items-center justify-center'>
                     <h1 className='hidden sm:inline  absolute top-[20vh] sm:text-5xl font-normal tracking-tight text-[#FFEFC4] z-10'>Peace in the<br/>Heart of Burradoo</h1>
                     <span className='hidden sm:flex absolute bottom-[2vh] flex-row items-center gap-2 text-lg sm:text-xl italic text-[#FFFBF2] max-w-md'>

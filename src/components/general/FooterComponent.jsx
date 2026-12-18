@@ -38,7 +38,9 @@ export default function FooterComponent() {
                 </Link>
             </div>
 
-            <nav aria-label="Footer navigation" className="w-full grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <nav aria-label="Footer navigation"
+                 className="w-full grid grid-cols-2 sm:grid-cols-3 gap-8 justify-items-center sm:justify-items-start text-center sm:text-left"
+            >
 
                 {footerSections.map((section) => (
 
