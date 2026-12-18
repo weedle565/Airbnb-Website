@@ -130,8 +130,8 @@ export default function RoomsPage() {
             <DividingLine/>
 
             <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pt-5">
-                <DownwardsGridsComponent image='/assets/images/image13.webp' title='Kitchen' subs='Perfect kitchen made to cook deliciousness'/>
-                <DownwardsGridsComponent image='/assets/images/image10.webp' title='Living Space' subs='The perfect relaxation spot, well equipped' />
+                <DownwardsGridsComponent image='/assets/images/image13.webp' title='Kitchen' subs='Perfect well equipped kitchen'/>
+                <DownwardsGridsComponent image='/assets/images/image10.webp' title='Living Space' subs='The perfect relaxation spot' />
                 <DownwardsGridsComponent image='/assets/images/image11.webp' title='Dining' subs='Perfect for feasting' />
 
             </FadeInOnScroll>
