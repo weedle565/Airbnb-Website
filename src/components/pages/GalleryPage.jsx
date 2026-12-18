@@ -3,6 +3,9 @@ import FooterComponent from "../general/FooterComponent.jsx";
 import CollageComponent from "../single-usage/CollageComponent";
 
 import GalleryComponent from "../general/GalleryComponent.jsx";
+import FadeInOnScroll from "../transitions/FadeTransition";
+import DividingLine from "../general/DividingLine";
+import {Link} from "react-router-dom";
 
 const GALLERY_IMAGE_LIST = [
     {
@@ -25,53 +28,73 @@ const GALLERY_IMAGE_LIST = [
     }
 
 ]
-
 export default function GalleryPage() {
-
     return (
-        <div className="w-screen min-h-screen bg-[#FCE2B8] flex flex-col items-center overflow-x-hidden">
+        <div className="w-full min-h-screen bg-[#FCE2B8] flex flex-col items-center">
             <div className="w-full px-6 pt-6">
                 <MenuComponent />
             </div>
 
-            <div className='w-[100%] h-auto mt-[6vh] mb-[10vh] flex flex-row'>
-                <div className=' w-[80%] flex flex-col items-center justify-center gap-3'>
-                    <span className='text-8xl font-normal tracking-tight text-[#2b2623]'>Gallery</span>
-                    <span className='text-lg sm:text-xl italic text-[#4a3f35] max-w-md'>Potentially add text here?</span>
+            <div className="w-full max-w-7xl mx-auto px-6 py-12 md:py-20">
 
-                    <button onClick={() => alert("Booking clicked")} className='bg-transparent text-lg sm:text-xl italic text-[#4a3f35]  w-[25vh] h-[8vh] hover:border-2 hover:font-bold rounded-xs border border-black rounded-lg relative'>
-                        Book Now
-                    </button>
+                <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12">
+
+                    <div className="w-full flex flex-col items-center justify-center text-center gap-4">
+
+                        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-normal tracking-tight text-[#2b2623]">
+                            Gallery
+                        </h1>
+
+                        <p className="text-base sm:text-xl italic text-[#4a3f35] max-w-md leading-relaxed">
+                            Explore the beautiful interiors and peaceful surroundings of the property.
+                        </p>
+
+                        <Link to="/" className="
+                                                inline-flex items-center justify-center
+                                                min-h-12 px-8 py-3
+                                                border border-[#2b2623]
+                                                rounded-lg
+                                                text-base sm:text-lg italic
+                                                text-[#4a3f35]
+                                                hover:bg-[#2b2623]
+                                                hover:text-white
+                                            ">
+                            Book Now
+                        </Link>
+
+                    </div>
+
+                    <div className="w-full min-w-0">
+                        <CollageComponent />
+                    </div>
+
                 </div>
 
-                <CollageComponent />
             </div>
 
-            <div className='w-[150vh] h-[1vh] bg-[#F0CC9C]'/>
+            <DividingLine/>
 
-            <div className='w-[100%] h-auto mt-[6vh] mb-[10vh] flex flex-col items-center justify-center gap-4'>
-                <span className='text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]'>Bedrooms</span>
-                <span className='text-lg sm:text-xl italic text-[#4a3f35] max-w-md'>The perfect place to rest</span>
-            </div>
+            <FadeInOnScroll className="w-full h-auto mt-[6vh] mb-[10vh] flex flex-col items-center justify-center gap-4">
+                <span className="text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]">Bedrooms</span>
+                <span className="text-lg sm:text-xl italic text-[#4a3f35] max-w-md">The perfect place to rest</span>
+                <GalleryComponent set={GALLERY_IMAGE_LIST[0]} />
+            </FadeInOnScroll>
 
-            <GalleryComponent set={GALLERY_IMAGE_LIST[0]}/>
+            <FadeInOnScroll className="w-full h-auto mt-[10vh] mb-[6vh] flex flex-col items-center justify-center gap-4">
+                <span className="text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]">Living Spaces</span>
+                <span className="text-lg sm:text-xl italic text-[#4a3f35] max-w-md">The perfect place to relax</span>
+                <GalleryComponent set={GALLERY_IMAGE_LIST[1]} />
+            </FadeInOnScroll>
 
-            <div className='w-[100%] h-auto mt-[10vh] mb-[6vh] flex flex-col items-center justify-center gap-4'>
-                <span className='text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]'>Living Spaces</span>
-                <span className='text-lg sm:text-xl italic text-[#4a3f35] max-w-md'>The perfect place to relax</span>
-            </div>
+            <FadeInOnScroll className="w-full h-auto mt-[10vh] mb-[6vh] flex flex-col items-center justify-center gap-4">
+                <span className="text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]">The Peaceful Garden</span>
+                <span className="text-lg sm:text-xl italic text-[#4a3f35] max-w-md">The perfect place to unwind</span>
+                <GalleryComponent set={GALLERY_IMAGE_LIST[2]} />
+            </FadeInOnScroll>
 
-            <GalleryComponent set={GALLERY_IMAGE_LIST[1]}/>
-
-            <div className='w-[100%] h-auto mt-[10vh] mb-[6vh] flex flex-col items-center justify-center gap-4'>
-                <span className='text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]'>The Peaceful Garden</span>
-                <span className='text-lg sm:text-xl italic text-[#4a3f35] max-w-md'>The perfect place to unwind</span>
-            </div>
-
-            <GalleryComponent set={GALLERY_IMAGE_LIST[2]}/>
-
-            <div className='h-[2vh] w-screen'/>
-            <FooterComponent />
+            <FadeInOnScroll className="w-full">
+                <FooterComponent />
+            </FadeInOnScroll>
         </div>
     );
 }

@@ -4,66 +4,125 @@ import InteriorComponent from "../single-usage/InteriorComponent";
 import InformationGridComponent from "../general/InformationGridComponent";
 import {WeatherComponent} from "../single-usage/WeatherComponent";
 import FooterComponent from "../general/FooterComponent.jsx";
+import FadeInOnScroll from "../transitions/FadeTransition";
+import DividingLine from "../general/DividingLine";
+
+export const propertyFeatures = [
+    {
+        title: "Beautiful Spacious Space",
+        text: "text",
+        image: "house"
+    },
+    {
+        title: "Great Entertainment Room",
+        text: "text2",
+        image: "games"
+    },
+    {
+        title: "Three Ensuite Bathrooms",
+        text: "text3",
+        image: "bathroom"
+    },
+    {
+        title: "Beautiful Large Garden",
+        text: "text4",
+        image: "tree-mono"
+    },
+    {
+        title: "Incredible Location",
+        text: "text5",
+        image: "pin"
+    },
+    {
+        title: "Restaurant Level Kitchen",
+        text: "text6",
+        image: "kitchen"
+    }
+];
 
 export default function LandingPage() {
 
     return (
-        // @todo Find a nicer background colour
-        <div className='w-screen min-h-screen bg-[#FCE2B8] flex flex-col items-center overflow-x-hidden'>
-            <div className="w-full px-6 pt-6 ">
+        <div className="min-h-screen w-full bg-[#FCE2B8] flex flex-col items-center overflow-x-clip">
+            <FadeInOnScroll className="w-full px-6 pt-6 ">
                 <MenuComponent/>
 
                 { /* @todo add a better image and add a text overlay of the places name */}
                 <div className='flex mt-[3vh] justify-center'>
 
-                    <img src='/assets/logo.png' alt='test' className='pt-4 w-[80%] max-h-[80vh] shrink-0 object-contain rounded-lg'/>
+                    <img src='/assets/logo.png' alt='Property Logo' className="w-full max-h-[80vh] object-contain rounded-[28px]" loading="eager"/>
 
                 </div>
-            </div>
+            </FadeInOnScroll>
 
             {/*
                 * This div is for the two divs containing the interior and exterior images and its related text
-            */}
-            <div className='w-full flex flex-col items-center gap-6 mt-[6vh] mb-[10vh]'>
+                     <FadeInOnScroll className='w-full flex flex-col items-center gap-6 mt-[6vh] mb-[10vh]'>
 
                 <div className='flex justify-center items-start gap-16 w-full px-6'>
+            */}
+            <FadeInOnScroll className="w-full px-6 py-14 md:py-20">
 
+                <section className="flex flex-col md:flex-row justify-center items-stretch gap-8 md:gap-14 w-full" aria-label="Information on the interior and exterior of the property">
                     <InteriorComponent/>
-
                     <ExteriorComponent/>
+                </section>
+            </FadeInOnScroll>
 
-                </div>
-            </div>
-
-            <div className='w-[150vh] h-[1vh] bg-[#F0CC9C]'/>
+            <DividingLine/>
 
             {/* This is the grid containing impressive information related to the property */}
-            <div className="w-full max-w-5xl px-6 shrink-0 grid grid-flow-col grid-rows-2 items-start gap-6 mt-[6vh] mb-[12vh]">
-                <InformationGridComponent text='text' title='Beautiful Spacious Space' image='house' />
-                <InformationGridComponent text='text2' title='Great Entertainment Room' image='games' />
-                <InformationGridComponent text='text3' title='Three Ensuite Bathrooms' image='bathroom'/>
-                <InformationGridComponent text='text4' title='Beautiful Large Garden' image='tree-mono'/>
-                <InformationGridComponent text='text5' title='Incredible Location' image='pin'/>
-                <InformationGridComponent text='text6' title='Restaurant Level Kitchen' image='kitchen'/>
-            </div>
+            <FadeInOnScroll className="w-full max-w-6xl px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-8">
+                {propertyFeatures.map((feature) => (
+                    <InformationGridComponent
+                        key={feature.title}
+                        {...feature}
+                    />
+                ))}
+            </FadeInOnScroll>
 
-            <div className='w-[150vh] h-[1vh] bg-[#F0CC9C]'/>
+            <DividingLine/>
 
             {/* This is the video div, very empty, it is automatically muted and will not show video controls. */}
-            <div className='w-[80%] h-auto mt-[6vh] mb-[10vh]'>
-                <video src='/assets/video/video.mp4' className='rounded-lg' muted autoPlay controls preload="metadata"/>
-            </div>
+            <video
+                className="w-full aspect-video object-cover rounded-[28px]"
+                muted
+                autoPlay
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                poster="/assets/images/image15.webp"
+            >
+                <source src="/assets/video/video.mp4" type="video/mp4" />
+                Your browser does not support the video element.
+            </video>
 
-            <div className='w-[80%] h-auto mt-[4vh] mb-[10vh]'>
+            <FadeInOnScroll className="w-full max-w-6xl px-6 pb-14 md:pb-20 py-14 md:py-20">
                 <WeatherComponent/>
-            </div>
+            </FadeInOnScroll>
 
-            <div className='w-[80%] h-auto mt-[4vh] mb-[10vh] flex flex-col items-center justify-center gap-4'>
+            <DividingLine/>
+
+            <FadeInOnScroll className='w-full max-w-6xl px-6 py-14 md:py-20 flex flex-col items-center justify-center text-center gap-6'>
                 <h1 className='text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]'>Experience Tranquillity</h1>
-                <button onClick={() => alert("Booking clicked")} className='bg-transparent text-black w-[25vh] h-[8vh] hover:border-2 hover:font-bold rounded-xs border border-black rounded-lg relative'>
+                <button
+                    type="button"
+                    onClick={() => alert("Booking clicked")}
+                    className="
+        min-h-12 min-w-40 px-8 py-3
+        border border-black rounded-full
+        text-black bg-transparent
+        transition-all duration-200
+        hover:bg-black hover:text-white
+        focus-visible:outline-2
+        focus-visible:outline-offset-4
+        focus-visible:outline-black
+    "
+                >
                     Book Now
                 </button>
-            </div>
+            </FadeInOnScroll>
 
             {/* Footer - I wrote this before moving it but am keeping the comment :)*/}
             <FooterComponent/>

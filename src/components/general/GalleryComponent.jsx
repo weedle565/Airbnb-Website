@@ -1,63 +1,99 @@
-import {useEffect, useState} from "react";
+
+import { useEffect, useState } from "react";
 import FullScreenImageComponent from "../single-usage/FullScreenImageComponent";
 
+function GalleryImage({ src, alt, onClick, aspectRatio }) {
+
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-label={`View larger image: ${alt}`}
+            className={`
+                group overflow-hidden w-full
+                rounded-[28px] bg-[#ebe4de]
+                shadow-sm ${aspectRatio}
+                focus-visible:outline-2
+                focus-visible:outline-offset-4
+                focus-visible:outline-[#2b2623]
+            `}
+        >
+            <img
+                src={src}
+                alt={alt}
+                decoding="async"
+                loading="lazy"
+                className="
+                    h-full w-full object-cover object-center
+                    transition-transform duration-500 ease-out
+                    group-hover:scale-105
+                    motion-reduce:transition-none
+                "
+            />
+        </button>
+    );
+}
+
+
 export default function GalleryComponent({ set }) {
+
     const [selectedImage, setSelectedImage] = useState(null);
 
+    // Handle fullscreen image keyboard interaction
     useEffect(() => {
-        if (!selectedImage) return;
+
+        if (selectedImage === null) return;
+
+        const previousOverflow = document.body.style.overflow;
 
         const handleKeyDown = (e) => {
-            if (e.key === "Escape") setSelectedImage(null);
+            if (e.key === "Escape") {
+                setSelectedImage(null);
+            }
         };
 
         document.body.style.overflow = "hidden";
         window.addEventListener("keydown", handleKeyDown);
 
         return () => {
-            document.body.style.overflow = "";
+            document.body.style.overflow = previousOverflow;
             window.removeEventListener("keydown", handleKeyDown);
         };
+
     }, [selectedImage]);
 
-    const openImage = (id) => {
-        setSelectedImage(id);
-        console.log(selectedImage);
-    }
 
     return (
-        <div className='flex flex-row items-center justify-start gap-2'>
+        <div className="w-full flex flex-row items-center justify-start gap-2">
 
-            <div className="overflow-hidden rounded-[28px] bg-[#ebe4de] shadow-sm aspect-[3/4] w-full max-w-sm">
-                <img src={`${set.tall}`} alt="Gallery photo 12" decoding="async"
-                     onClick={() => openImage('tall')}
-                     className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-105"/>
+            <GalleryImage src={set.tall} alt="Description of the main photograph" aspectRatio="aspect-[3/4]" onClick={() => setSelectedImage("tall")}/>
+
+            <div className="flex flex-col items-center justify-center gap-1 w-full">
+
+                <GalleryImage
+                    src={set.tallTop}
+                    alt="Description of the upper photograph"
+                    aspectRatio="aspect-[3/2]"
+                    onClick={() => setSelectedImage("tallTop")}
+                />
+
+                <GalleryImage
+                    src={set.tallBottom}
+                    alt="Description of the lower photograph"
+                    aspectRatio="aspect-[3/2]"
+                    onClick={() => setSelectedImage("tallBottom")}
+                />
+
             </div>
 
-            <div className='flex flex-col items-center justify-center gap-1'>
-                <div className="overflow-hidden rounded-[28px] bg-[#ebe4de] shadow-sm aspect-[3/2] w-full max-w-sm ">
-                    <img src={`${set.tallTop}`} alt="Gallery photo 12" decoding="async"
-                         onClick={() => openImage('tallTop')}
-                         className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-105"/>
-                </div>
+            {/* Right image */}
+            <GalleryImage src={set.tallR} alt="Description of the right photograph" aspectRatio="aspect-[3/4]" onClick={() => setSelectedImage("tallR")}/>
 
-                <div className="overflow-hidden rounded-[28px] bg-[#ebe4de] shadow-sm aspect-[3/2] w-full max-w-sm ">
-                    <img src={`${set.tallBottom}`} alt="Gallery photo 12" decoding="async"
-                         onClick={() => openImage('tallBottom')}
-                         className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-105"/>
-                </div>
-
-            </div>
-
-            <div className="overflow-hidden rounded-[28px] bg-[#ebe4de] shadow-sm aspect-[3/4] w-full max-w-sm">
-                <img src={`${set.tallR}`} alt="Gallery photo 12" decoding="async"
-                     onClick={() => openImage('tallR')}
-                     className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-105"/>
-            </div>
-
-            { selectedImage !== null && (
+            {/* Fullscreen image viewer */}
+            {selectedImage !== null && (
                 <FullScreenImageComponent imageList={set} id={selectedImage} onClose={() => setSelectedImage(null)}/>
             )}
+
         </div>
-    )
+    );
 }

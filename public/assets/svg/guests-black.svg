@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="#000" aria-label="Number of people">
+
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#000" stroke-width="4" />
+
+    <g transform="translate(30, 5)">
+        <circle cx="0" cy="36" r="6" />
+        <path d="M-10.5 60 C-10.5 50, 10.5 50, 10.5 60 Z" />
+    </g>
+
+    <g transform="translate(50, 5)">
+        <circle cx="0" cy="33" r="7" />
+        <path d="M-12 60 C-12 48, 12 48, 12 60 Z" />
+    </g>
+    <g transform="translate(70, 5)">
+        <circle cx="0" cy="36" r="6" />
+        <path d="M-10.5 60 C-10.5 50, 10.5 50, 10.5 60 Z" />
+    </g>
+</svg>
