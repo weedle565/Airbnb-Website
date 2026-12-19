@@ -22,7 +22,7 @@ function GalleryImage({ src, alt, onClick, aspectRatio }) {
                 src={src}
                 alt={alt}
                 decoding="async"
-                loading="lazy"
+                loading="eager"
                 className="
                     h-full w-full object-cover object-center
                     transition-transform duration-500 ease-out
