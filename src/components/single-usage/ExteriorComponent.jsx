@@ -6,13 +6,13 @@ export default function ExteriorComponent() {
         <div className="relative w-full md:w-1/2 aspect-[16/9] overflow-hidden rounded-lg">
             <img src="/assets/exterior.jpg" alt='exterior' className='w-full h-full object-cover'/>
 
-            <span className='hidden sm:inline absolute bottom-[24%] left-4 right-0 sm:text-4xl font-normal tracking-tight text-[#FFEFC4] z-10'>
+            <span className='hidden xl:inline absolute bottom-[24%] left-4 right-0 sm:text-4xl font-normal tracking-tight text-[#FFEFC4] z-10'>
                 Peaceful Exterior
             </span>
 
             { /* This div adds a small black square behind the text to improve readability as the images colours are hard to read without it */ }
             <div className="absolute bottom-0 left-0 w-[70%] h-[60%] bg-gradient-to-tr from-black/70 via-black/30 to-transparent pointer-events-none"/>
-            <span className='hidden sm:inline absolute bottom-[15%] left-4 flex items-center gap-2 text-lg sm:text-xl italic text-[#FFFBF2] max-w-md z-10'>
+            <span className='hidden xl:inline absolute bottom-[15%] left-4 flex items-center gap-2 text-lg sm:text-xl italic text-[#FFFBF2] max-w-md z-10'>
                 <img src='/assets/svg/tree.svg' alt='' aria-hidden='true' className='hidden sm:inline w-8 h-8'/>
                 Beautiful Garden{' '}
                 { /* @TOdo get more information! */ }

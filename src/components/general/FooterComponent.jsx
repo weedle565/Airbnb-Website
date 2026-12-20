@@ -39,12 +39,12 @@ export default function FooterComponent() {
             </div>
 
             <nav aria-label="Footer navigation"
-                 className="w-full grid grid-cols-2 sm:grid-cols-3 gap-8 justify-items-center sm:justify-items-start text-center sm:text-left"
+                 className="w-full grid grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center sm:justify-items-start text-center sm:text-left"
             >
 
                 {footerSections.map((section) => (
 
-                    <div key={section.title} className="flex flex-col items-start gap-3">
+                    <div key={section.title} className="flex flex-col items-start gap-3 last:col-span-2 sm:last:col-span-1">
 
                         <h2 className="text-xl font-semibold text-[#2b2623]">
                             {section.title}

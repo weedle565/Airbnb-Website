@@ -7,11 +7,11 @@ export default function InteriorComponent() {
             <img src="/assets/interior.jpg" alt='Image of the houses interior!' className='w-full h-full object-cover' loading='lazy'/>
 
             { /*@Todo find a better font for this */ }
-            <h2 className="hidden sm:inline absolute bottom-[24%] left-4 right-4 text-3xl sm:text-4xl font-normal tracking-tight text-[#FFEFC4] z-10">
+            <h2 className="hidden xl:inline absolute bottom-[24%] left-4 right-4 text-3xl sm:text-4xl font-normal tracking-tight text-[#FFEFC4] z-10">
                 Cozy Interior
             </h2>
             { /* @TOdo get more information! */ }
-            <p className='hidden sm:inline absolute bottom-[15%] left-4 flex items-center gap-2 text-lg sm:text-xl italic text-[#FFFBF2] max-w-md z-10'>
+            <p className='hidden xl:inline absolute bottom-[15%] left-4 flex items-center gap-2 text-lg sm:text-xl italic text-[#FFFBF2] max-w-md z-10'>
                 { /* @TOdo get more information! */ }
                 <img src='/assets/svg/bed.svg' alt='' className="hidden sm:inline h-6 w-6 sm:h-8 sm:w-8" aria-hidden='true'/>
                 Fantastic Bedrooms{' '}

@@ -72,7 +72,7 @@ export default function LandingPage() {
             <DividingLine/>
 
             {/* This is the grid containing impressive information related to the property */}
-            <FadeInOnScroll className="w-full max-w-6xl px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-8">
+            <FadeInOnScroll className="w-full max-w-6xl px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start md:items-center xl:items-start gap-8">
                 {propertyFeatures.map((feature) => (
                     <InformationGridComponent
                         key={feature.title}

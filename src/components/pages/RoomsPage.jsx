@@ -84,7 +84,8 @@ export default function RoomsPage() {
 
             <DividingLine/>
 
-            <FadeInOnScroll className="w-screen max-w-4xl mx-auto px-8 pt-14 pb-6 md:pt-20 md:pb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-stretch">                {propertyFeatures.map((feature) => (
+            <FadeInOnScroll className="w-full max-w-6xl px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start md:items-center xl:items-start gap-8">
+                {propertyFeatures.map((feature) => (
                     <InformationGridComponent
                         key={feature.title}
                         {...feature}
@@ -94,28 +95,34 @@ export default function RoomsPage() {
 
             <DividingLine/>
 
-            <FadeInOnScroll className="w-full max-w-6xl px-12 grid grid-cols-1 sm:grid-cols-2 gap-8 py-16">
-                <img
-                    src="/assets/images/image18.webp"
-                    alt="Spacious property interior"
-                    className="w-full h-full min-h-[300px] md:min-h-[550px] object-cover rounded-2xl"
-                    loading="lazy"
-                />
-
-                <div className="grid grid-rows-2 gap-3">
+            <FadeInOnScroll className="mx-auto w-full max-w-6xl px-4 sm:px-6 md:px-10 lg:px-12 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 lg:gap-8">
+                <div className="min-w-0 aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:h-[520px] xl:h-[560px] overflow-hidden rounded-2xl">
                     <img
-                        src="/assets/images/image15.webp"
-                        alt="Property interior"
-                        className="w-full h-full min-h-[200px] object-cover rounded-2xl"
+                        src="/assets/images/image18.webp"
+                        alt="Spacious property interior"
+                        className="h-full w-full object-cover"
                         loading="lazy"
                     />
+                </div>
 
-                    <img
-                        src="/assets/images/image16.webp"
-                        alt="Property interior"
-                        className="w-full h-full min-h-[200px] object-cover rounded-2xl"
-                        loading="lazy"
-                    />
+                <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 gap-4 md:gap-6 lg:gap-3 lg:h-[520px] xl:h-[560px]">
+                    <div className="min-h-0 min-w-0 aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden rounded-2xl">
+                        <img
+                            src="/assets/images/image15.webp"
+                            alt="Property interior"
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+
+                    <div className="min-h-0 min-w-0 aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden rounded-2xl">
+                        <img
+                            src="/assets/images/image16.webp"
+                            alt="Property interior"
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
                 </div>
             </FadeInOnScroll>
 
@@ -127,7 +134,7 @@ export default function RoomsPage() {
             <DividingLine/>
 
             <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 pb-8">
-                <DownwardsGridsComponent image='/assets/images/image13.webp' title='Kitchen' subs='Perfect well equipped kitchen'/>
+                <DownwardsGridsComponent image='/assets/images/image13.webp' title='Kitchen' subs='Perfect equipped kitchen'/>
                 <DownwardsGridsComponent image='/assets/images/image10.webp' title='Living Space' subs='The perfect relaxation spot' />
                 <DownwardsGridsComponent image='/assets/images/image11.webp' title='Dining' subs='Perfect for feasting' />
 
@@ -139,11 +146,11 @@ export default function RoomsPage() {
 
                 <div className='w-full max-w-6xl flex flex-col items-start justify-start'>
                     <h1 className='text-4xl pl-5 sm:text-5xl font-normal tracking-tight text-[#2b2623]'>Guest Rooms</h1>
-                    <p className='text-lg pl-5 sm:text-xl italic text-[#4a3f35] max-w-[150px] sm:max-w-md'>Designed for maximum calm and comfort</p>
+                    <p className='text-lg pl-5 sm:text-xl italic text-[#4a3f35] max-w-[150px] md:max-w-[250px] lg:max-w-md'>Designed for maximum calm and comfort</p>
                 </div>
 
                 <div className='w-full max-w-6xl flex flex-col items-start justify-start gap-3'>
-                    <p className='text-lg pt-[3vh] sm:text-lg italic text-[#4a3f35] max-w-md'>Calm, private rooms featuring ensuite bathrooms and blackout blinds, wake up with a perfect view of nature in our beautifully laid out rooms</p>
+                    <p className='text-lg pt-[3vh] sm:text-lg italic text-[#4a3f35] md:max-w-[400px] xl:max-w-md'>Calm, private rooms featuring ensuite bathrooms and blackout blinds, wake up with a perfect view of nature in our beautifully laid out rooms</p>
                     <FeatureListComponent items={bedRoomFeatures}/>
                 </div>
             </FadeInOnScroll>
@@ -176,7 +183,7 @@ export default function RoomsPage() {
             <DividingLine/>
 
             <FadeInOnScroll className='flex flex-col items-center justify-center mt-[3vh] gap-4 pt-4'>
-                <h1 className='text-4xl sm:text-4xl font-normal tracking-tight text-[#2b2623]'>Everything you need to know!</h1>
+                <h1 className='text-2xl sm:text-4xl font-normal tracking-tight text-[#2b2623]'>Everything you need to know!</h1>
             </FadeInOnScroll>
 
             <FadeInOnScroll className="w-full max-w-5xl px-6 mt-[3vh] mb-[6vh] pt-4 flex flex-col md:flex-row gap-12">
