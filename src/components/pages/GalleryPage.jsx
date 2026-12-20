@@ -16,8 +16,8 @@ const GALLERY_IMAGE_LIST = [
     },
     {
         tall: "/assets/images/image18.webp",
-        tallTop: "/assets/images/image3.webp",
-        tallBottom: "/assets/images/image6.webp",
+        tallTop: "/assets/images/image11.webp",
+        tallBottom: "/assets/images/image10.webp",
         tallR: "/assets/images/image15.webp"
     },
     {
@@ -25,6 +25,12 @@ const GALLERY_IMAGE_LIST = [
         tallTop: "/assets/images/image19.webp",
         tallBottom: "/assets/images/image1.webp",
         tallR: "/assets/images/image21.webp"
+    },
+    {
+        tall: "/assets/images/image1.webp",
+        tallTop: "/assets/images/image23.webp",
+        tallBottom: "/assets/images/image22.webp",
+        tallR: "/assets/images/image24.webp"
     }
 
 ]
@@ -49,8 +55,7 @@ export default function GalleryPage() {
                             Explore the beautiful interiors and peaceful surroundings of the property.
                         </p>
 
-                        <Link to="/" className="
-                                                inline-flex items-center justify-center
+                        <Link to="/" className="inline-flex items-center justify-center
                                                 min-h-12 px-8 py-3
                                                 border border-[#2b2623]
                                                 rounded-lg
@@ -90,7 +95,10 @@ export default function GalleryPage() {
                 <span className="text-5xl sm:text-6xl font-normal tracking-tight text-[#2b2623]">The Peaceful Garden</span>
                 <span className="text-lg sm:text-xl italic text-[#4a3f35] max-w-md">The perfect place to unwind</span>
                 <GalleryComponent set={GALLERY_IMAGE_LIST[2]} />
+                <DividingLine/>
+                <GalleryComponent set={GALLERY_IMAGE_LIST[3]} />
             </FadeInOnScroll>
+
 
             <FadeInOnScroll className="w-full">
                 <FooterComponent />

@@ -6,47 +6,49 @@ import FeatureListComponent from "../general/FeatureListComponent";
 import FadeInOnScroll from "../transitions/FadeTransition";
 import DividingLine from "../general/DividingLine";
 import {propertyFeatures} from "./LandingPage.jsx";
-
-
-const bedRoomFeatures = [
-    'King and Queen beds',
-    'Ensuites in every room',
-    'Blackout curtains',
-];
-
-const essentialsFeatures = [
-    '4 Bedrooms and Bathrooms',
-    'High Speed Wifi',
-    'Washer and Dryer included',
-    'Air conditioning',
-    'Fireplace'
-]
-
-const kitchenFeatures = [
-    'Premium Appliances',
-    'Coffee Machine',
-    '2 Large Tvs with Streaming services',
-    'Board games',
-    'Card games'
-]
-
-const activityFeatures = [
-    'Private Parking',
-    'Darts Board',
-    'Table Tennis Table',
-    'Large Garden',
-    'Gas BBQ'
-]
-
-const roomFeatures = [
-    '3 Rooms with King Beds',
-    '1 Room with Twin Beds',
-    '3 Rooms with ensuites',
-    'Crib available on request',
-    'Blackout Curtains'
-]
+import AreaInformationComponent from "../general/AreaInformationComponent";
+import {useEffect, useState} from "react";
+import * as arrays from "../arrays.js";
+import FullScreenImageComponentWithoutWeirdLists from "../single-usage/FullScreenImageComponentWithoutWeirdLists";
 
 export default function RoomsPage() {
+
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [set, setSet] = useState(null);
+
+    const setCorrectly = (image, newSet) => {
+        const index = Array.isArray(newSet)
+            ? newSet.findIndex((item) => item === image || item?.id === image || item?.src?.includes(image))
+            : Object.keys(newSet).indexOf(image);
+
+        setSet(newSet);
+        setSelectedImage(index >= 0 ? index : 0);
+
+    }
+
+    // Handle fullscreen image keyboard interaction
+    useEffect(() => {
+
+        if (selectedImage === null) return;
+
+        const previousOverflow = document.body.style.overflow;
+
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") {
+                setSelectedImage(null);
+                setSet(null);
+            }
+        };
+
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+
+    }, [selectedImage, set]);
 
     return (
         <div className='w-full min-h-screen bg-[#FCE2B8] flex flex-col items-center overflow-x-clip'>
@@ -134,46 +136,25 @@ export default function RoomsPage() {
             <DividingLine/>
 
             <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 pb-8">
-                <DownwardsGridsComponent image='/assets/images/image13.webp' title='Kitchen' subs='Perfect equipped kitchen'/>
-                <DownwardsGridsComponent image='/assets/images/image10.webp' title='Living Space' subs='The perfect relaxation spot' />
-                <DownwardsGridsComponent image='/assets/images/image11.webp' title='Dining' subs='Perfect for feasting' />
+                <DownwardsGridsComponent image='/assets/images/image13.webp' onClick={() => setCorrectly('image13', arrays.gridImages)} title='Kitchen' subs='Perfect equipped kitchen'/>
+                <DownwardsGridsComponent image='/assets/images/image10.webp' onClick={() => setCorrectly('image10', arrays.gridImages)} title='Living Space' subs='The perfect relaxation spot' />
+                <DownwardsGridsComponent image='/assets/images/image11.webp' onClick={() => setCorrectly('image11', arrays.gridImages)} title='Dining' subs='Perfect for feasting' />
 
             </FadeInOnScroll>
 
             <DividingLine/>
 
-            <FadeInOnScroll className='w-full max-w-6xl flex flex-row left-[15vh] mt-[2vh] items-start justify-start pt-4 pb-8'>
-
-                <div className='w-full max-w-6xl flex flex-col items-start justify-start'>
-                    <h1 className='text-4xl pl-5 sm:text-5xl font-normal tracking-tight text-[#2b2623]'>Guest Rooms</h1>
-                    <p className='text-lg pl-5 sm:text-xl italic text-[#4a3f35] max-w-[150px] md:max-w-[250px] lg:max-w-md'>Designed for maximum calm and comfort</p>
-                </div>
-
-                <div className='w-full max-w-6xl flex flex-col items-start justify-start gap-3'>
-                    <p className='text-lg pt-[3vh] sm:text-lg italic text-[#4a3f35] md:max-w-[400px] xl:max-w-md'>Calm, private rooms featuring ensuite bathrooms and blackout blinds, wake up with a perfect view of nature in our beautifully laid out rooms</p>
-                    <FeatureListComponent items={bedRoomFeatures}/>
-                </div>
-            </FadeInOnScroll>
+            <AreaInformationComponent features={arrays.bedRoomFeatures} onImageClick={(img) => setCorrectly(img, arrays.roomImages)}
+                                      title='Guest Rooms' alt='Guest room images' primaryText='Designed for maximum calm and comfort'
+                                      secondaryText='Calm, private rooms featuring ensuite bathrooms and blackout blinds, wake up with a perfect view of nature in our beautifully laid out rooms'
+                                      image1='image20' image2='image7' image3='image3' className='pb-8'/>
 
             <DividingLine/>
 
-            <FadeInOnScroll className="w-full max-w-6xl px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-8">
-                <img
-                    src="/assets/images/image20.webp"
-                    alt="Guest room 1"
-                    className="flex-1 min-w-0 aspect-[4/3] object-cover rounded-lg"
-                />
-                <img
-                    src="/assets/images/image7.webp"
-                    alt="Guest room 2"
-                    className="flex-1 min-w-0 aspect-[4/3] object-cover rounded-lg"
-                />
-                <img
-                    src="/assets/images/image3.webp"
-                    alt="Guest room 3"
-                    className="flex-1 min-w-0 aspect-[4/3] object-cover rounded-lg"
-                />
-            </FadeInOnScroll>
+            <AreaInformationComponent features={arrays.gardenFeatures} onImageClick={(img) => setCorrectly(img, arrays.gardenImages)} title='Garden' alt='Garden images' primaryText='Landscaped for maximum calm and enjoyment'
+                                      secondaryText='Calm, private exterior featuring beautiful fireplaces, perfectly landscaped walkways and a well equipped games room, watch the sunset and stars from our superb garden'
+                                      image1='image23' image2='image1' image3='image19'/>
+
 
             <FadeInOnScroll className='flex flex-col items-center justify-center mt-[3vh] gap-4 pt-4'>
                 <h1 className='text-4xl sm:text-5xl font-normal tracking-tight text-[#2b2623]'>Floor Plan</h1>
@@ -189,25 +170,29 @@ export default function RoomsPage() {
             <FadeInOnScroll className="w-full max-w-5xl px-6 mt-[3vh] mb-[6vh] pt-4 flex flex-col md:flex-row gap-12">
                 <div className="flex-1 border-l-[5px] border-[#F0CC9C] pl-6 flex flex-col gap-2">
                     <h1 className='text-4xl sm:text-4xl font-normal tracking-tight text-[#2b2623]'>Essentials</h1>
-                    <FeatureListComponent items={essentialsFeatures}/>
+                    <FeatureListComponent items={arrays.essentialsFeatures}/>
                     <div className='h-[3vh]'/>
 
                     <h1 className='text-4xl sm:text-4xl font-normal tracking-tight text-[#2b2623]'>Leisure</h1>
-                    <FeatureListComponent items={activityFeatures}/>
+                    <FeatureListComponent items={arrays.activityFeatures}/>
                 </div>
 
                 <div className="flex-1 border-l-[5px] border-[#F0CC9C] pl-6 flex flex-col gap-2">
                     <h1 className='text-4xl sm:text-4xl font-normal tracking-tight text-[#2b2623]'>Rest</h1>
-                    <FeatureListComponent items={roomFeatures}/>
+                    <FeatureListComponent items={arrays.roomFeatures}/>
                     <div className='h-[3vh]'/>
 
                     <h1 className='text-4xl sm:text-4xl font-normal tracking-tight text-[#2b2623]'>Kitchen</h1>
-                    <FeatureListComponent items={kitchenFeatures}/>
+                    <FeatureListComponent items={arrays.kitchenFeatures}/>
                 </div>
 
             </FadeInOnScroll>
 
             <FooterComponent/>
+
+            {selectedImage !== null && (
+                <FullScreenImageComponentWithoutWeirdLists imageList={set} id={selectedImage} onClose={() => setSelectedImage(null)}/>
+            )}
         </div>
     )
 }
