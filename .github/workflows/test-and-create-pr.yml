@@ -1,0 +1,69 @@
+
+name: Test and Create Pull Request
+
+on:
+  push:
+    branches-ignore:
+      - master
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    name: Run Component Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run component tests
+        run: npm test -- --run
+
+      - name: Build application
+        run: npm run build
+
+      - name: Create Pull Request
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const head = context.ref.replace('refs/heads/', '');
+            const base = 'main';
+
+            const existing = await github.rest.pulls.list({
+              owner,
+              repo,
+              head: `${owner}:${head}`,
+              base,
+              state: 'open'
+            });
+
+            if (existing.data.length > 0) {
+              console.log('Pull request already exists.');
+              return;
+            }
+
+            await github.rest.pulls.create({
+              owner,
+              repo,
+              head,
+              base,
+              title: `Changes from ${head}`,
+              body: `Automated pull request for branch **${head}**.
+
+              Component tests and production build passed.`
+            });
