@@ -52,14 +52,14 @@ export default function LandingPage() {
             <video
                 className="w-full aspect-video object-cover rounded-[28px]"
                 muted
-                autoPlay
                 loop
+                autoPlay
                 playsInline
                 controls
                 preload="metadata"
                 poster="/assets/images/image15.webp"
             >
-                <source src="/assets/video/video.mp4" type="video/mp4" />
+                <source src="https://suromvhiy2lbhb8u.public.blob.vercel-storage.com/video.mp4" type="video/mp4" />
                 Your browser does not support the video element.
             </video>
 

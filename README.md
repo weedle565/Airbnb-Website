@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+# Property Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive property website built with React, designed to showcase a short-term accommodation property through an interactive and visually focused browsing experience.
 
-## Available Scripts
+**[Live Demo](https://possumpines.com.au)**
 
-In the project directory, you can run:
+## Overview
 
-### `npm start`
+This project is a property showcase website inspired by modern short-term accommodation platforms. It provides visitors with an intuitive way to explore a property, browse photographs, view room information and discover the surrounding area.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The focus of the project is on building a polished frontend experience, reusable React components, responsive layouts and accessible user interactions.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Features
 
-### `npm test`
+- **Landing Page** – Property introduction, prominent imagery and key information.
+- **Image Galleries** – Interactive property photography with fullscreen image viewing.
+- **Collage Gallery** – Layered image presentation with interactive image selection.
+- **Rooms Page** – Dedicated room information, property features and accommodation details.
+- **Area Information** – Information and imagery showcasing the surrounding area.
+- **Weather Forecast** – Current weather conditions and daily forecasts using the Open-Meteo API.
+- **Responsive Design** – Layouts designed to work across desktop and mobile screen sizes.
+- **Interactive UI** – Animated transitions, navigation and image interactions.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Technology Stack
 
-### `npm run build`
+| Technology | Purpose |
+|---|---|
+| React | Component-based frontend |
+| JavaScript | Application logic |
+| Vite | Development server and production build |
+| Tailwind CSS | Utility-first styling |
+| React Router | Client-side navigation |
+| Framer Motion | Animations and transitions |
+| Lucide React | Icons |
+| Vitest | Component testing |
+| React Testing Library | Component rendering and interaction testing |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+Airbnb-Website/
+├── public/
+│   └── assets/
+│       ├── images/
+│       └── ...
+├── src/
+│   ├── components/
+│   │   ├── general/
+│   │   ├── pages/
+│   │   └── single-usage/
+│   ├── tests/
+│   ├── App.jsx
+│   └── ...
+├── index.html
+├── package.json
+├── vite.config.mjs
+└── README.md
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## External Services
 
-### `npm run eject`
+### Open-Meteo
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Weather information is retrieved from the [Open-Meteo API](https://open-meteo.com/).
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The application uses forecast data to display current conditions and upcoming daily weather for the property's location.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Deployment
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The application is deployed using [Vercel](https://vercel.com/).
 
-## Learn More
+The Vite production build is generated using `npm run build`, with Vercel configured to support client-side routing.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Project Status
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The current repository contains the frontend implementation of the property website.
 
-### Code Splitting
+Backend services and integrated booking management are outside the scope of the current implementation.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Acknowledgements
 
-### Analyzing the Bundle Size
+- [React](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Open-Meteo](https://open-meteo.com/)
+- [Lucide](https://lucide.dev/)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is not affiliated with Airbnb, Inc. The name is used solely to describe the style of accommodation website being developed.

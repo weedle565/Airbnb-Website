@@ -101,7 +101,7 @@ describe('LandingPage', () => {
 
         expect(video.querySelector('source')).toHaveAttribute(
             'src',
-            '/assets/video/video.mp4'
+            'https://suromvhiy2lbhb8u.public.blob.vercel-storage.com/video.mp4'
         );
     });
 
