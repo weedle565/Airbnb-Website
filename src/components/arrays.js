@@ -60,3 +60,37 @@ export const gardenImages = [
     'image1',
     'image19'
 ]
+
+
+export const propertyFeatures = [
+    {
+        title: "Beautiful Spacious Space",
+        text: "text",
+        image: "house"
+    },
+    {
+        title: "Great Entertainment Room",
+        text: "text2",
+        image: "games"
+    },
+    {
+        title: "Three Ensuite Bathrooms",
+        text: "text3",
+        image: "bathroom"
+    },
+    {
+        title: "Beautiful Large Garden",
+        text: "text4",
+        image: "tree-mono"
+    },
+    {
+        title: "Incredible Location",
+        text: "text5",
+        image: "pin"
+    },
+    {
+        title: "Fully Equipped Kitchen",
+        text: "text6",
+        image: "kitchen"
+    }
+];

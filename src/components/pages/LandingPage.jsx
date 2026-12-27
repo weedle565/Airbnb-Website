@@ -6,39 +6,7 @@ import {WeatherComponent} from "../single-usage/WeatherComponent";
 import FooterComponent from "../general/FooterComponent.jsx";
 import FadeInOnScroll from "../transitions/FadeTransition";
 import DividingLine from "../general/DividingLine";
-
-export const propertyFeatures = [
-    {
-        title: "Beautiful Spacious Space",
-        text: "text",
-        image: "house"
-    },
-    {
-        title: "Great Entertainment Room",
-        text: "text2",
-        image: "games"
-    },
-    {
-        title: "Three Ensuite Bathrooms",
-        text: "text3",
-        image: "bathroom"
-    },
-    {
-        title: "Beautiful Large Garden",
-        text: "text4",
-        image: "tree-mono"
-    },
-    {
-        title: "Incredible Location",
-        text: "text5",
-        image: "pin"
-    },
-    {
-        title: "Restaurant Level Kitchen",
-        text: "text6",
-        image: "kitchen"
-    }
-];
+import {propertyFeatures} from "../arrays.js";
 
 export default function LandingPage() {
 
@@ -57,9 +25,6 @@ export default function LandingPage() {
 
             {/*
                 * This div is for the two divs containing the interior and exterior images and its related text
-                     <FadeInOnScroll className='w-full flex flex-col items-center gap-6 mt-[6vh] mb-[10vh]'>
-
-                <div className='flex justify-center items-start gap-16 w-full px-6'>
             */}
             <FadeInOnScroll className="w-full px-6 py-14 md:py-20">
 

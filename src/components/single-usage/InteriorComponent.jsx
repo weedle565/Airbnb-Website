@@ -14,7 +14,7 @@ export default function InteriorComponent() {
             <p className='hidden xl:inline absolute bottom-[15%] left-4 flex items-center gap-2 text-lg sm:text-xl italic text-[#FFFBF2] max-w-md z-10'>
                 { /* @TOdo get more information! */ }
                 <img src='/assets/svg/bed.svg' alt='' className="hidden sm:inline h-6 w-6 sm:h-8 sm:w-8" aria-hidden='true'/>
-                Fantastic Bedrooms{' '}
+                {' '}Fantastic Bedrooms{' '}
             </p>
 
             <Link
