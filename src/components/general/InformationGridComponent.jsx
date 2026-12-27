@@ -1,7 +1,7 @@
 export default function InformationGridComponent({text, title, image}) {
 
     return (
-        <div className={`flex flex-col items-center gap-2`}>
+        <div className={`flex flex-col text-center items-center gap-2`}>
             <img src={`assets/svg/${image}.svg`} className="w-20 h-20 rounded-lg"  alt='' aria-hidden='true'/>
             <h3 className="text-xl sm:text-2xl font-normal tracking-tight text-[#2b2623]">
                 {title}
