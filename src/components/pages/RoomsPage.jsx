@@ -5,11 +5,11 @@ import DownwardsGridsComponent from "../single-usage/DownwardsGridComponent";
 import FeatureListComponent from "../general/FeatureListComponent";
 import FadeInOnScroll from "../transitions/FadeTransition";
 import DividingLine from "../general/DividingLine";
-import {propertyFeatures} from "./LandingPage.jsx";
 import AreaInformationComponent from "../general/AreaInformationComponent";
 import {useEffect, useState} from "react";
 import * as arrays from "../arrays.js";
 import FullScreenImageComponentWithoutWeirdLists from "../single-usage/FullScreenImageComponentWithoutWeirdLists";
+import {propertyFeatures} from "../arrays.js";
 
 export default function RoomsPage() {
 
