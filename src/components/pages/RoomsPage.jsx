@@ -5,11 +5,11 @@ import DownwardsGridsComponent from "../single-usage/DownwardsGridComponent";
 import FeatureListComponent from "../general/FeatureListComponent";
 import FadeInOnScroll from "../transitions/FadeTransition";
 import DividingLine from "../general/DividingLine";
-import {propertyFeatures} from "./LandingPage.jsx";
 import AreaInformationComponent from "../general/AreaInformationComponent";
 import {useEffect, useState} from "react";
 import * as arrays from "../arrays.js";
 import FullScreenImageComponentWithoutWeirdLists from "../single-usage/FullScreenImageComponentWithoutWeirdLists";
+import {propertyFeatures} from "../arrays.js";
 
 export default function RoomsPage() {
 
@@ -86,7 +86,7 @@ export default function RoomsPage() {
 
             <DividingLine/>
 
-            <FadeInOnScroll className="w-full max-w-6xl px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start md:items-center xl:items-start gap-8">
+            <FadeInOnScroll className="w-full max-w-6xl mx-auto px-6 py-14 md:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start md:items-center xl:items-start gap-8">
                 {propertyFeatures.map((feature) => (
                     <InformationGridComponent
                         key={feature.title}

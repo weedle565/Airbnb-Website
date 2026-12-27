@@ -33,7 +33,7 @@ export default function MenuComponent() {
                 <Link to="/" aria-label="Go to homepage" onClick={() => setMenuOpen(false)}
                     className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4">
                     <img src="/assets/simple_logo.png" alt=""
-                        className="size-12 sm:size-14 object-containtransition-transform hover:scale-105"/>
+                        className="size-12 sm:size-14 object-contain transition-transform hover:scale-105"/>
                 </Link>
 
                 <div className="hidden md:flex items-center gap-3">
@@ -67,7 +67,7 @@ export default function MenuComponent() {
             </div>
 
             {menuOpen && (
-                <div id="mobile-navigation" className="md:hidden flex flex-col gap-2pb-4 pt-2">
+                <div id="mobile-navigation" className="md:hidden flex flex-col gap-2 pb-4 pt-2">
 
                     {menuItems.map((item) => (
                         <NavLink

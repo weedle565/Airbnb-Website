@@ -1,4 +1,3 @@
-
 export const bedRoomFeatures = [
     'King and Queen beds',
     'Ensuites in every room',
@@ -24,7 +23,7 @@ export const kitchenFeatures = [
     'Coffee Machine',
     '2 Large Tvs with Streaming services',
     'Board games',
-    'Card games'
+    'Gas BBQ'
 ]
 
 export const activityFeatures = [
@@ -32,11 +31,11 @@ export const activityFeatures = [
     'Darts Board',
     'Table Tennis Table',
     'Large Garden',
-    'Gas BBQ'
+    'Card games'
 ]
 
 export const roomFeatures = [
-    '3 Rooms with King Beds',
+    '2 Rooms with King Beds',
     '1 Room with Twin Beds',
     '3 Rooms with ensuites',
     'Crib available on request',
@@ -64,33 +63,33 @@ export const gardenImages = [
 
 export const propertyFeatures = [
     {
-        title: "Beautiful Spacious Space",
-        text: "text",
+        title: "Room to Spread Out",
+        text: "Open, light-filled living for up to eight guests.",
         image: "house"
     },
     {
         title: "Great Entertainment Room",
-        text: "text2",
+        text: "Table tennis, darts board games and cards for all ages.",
         image: "games"
     },
     {
         title: "Three Ensuite Bathrooms",
-        text: "text3",
+        text: "Three bedrooms with their own ensuite, plus a seperate bathroom",
         image: "bathroom"
     },
     {
         title: "Beautiful Large Garden",
-        text: "text4",
+        text: "Landscaped grounds with a fire pit, alfresco dining and gas BBQ.",
         image: "tree-mono"
     },
     {
         title: "Incredible Location",
-        text: "text5",
+        text: "Peaceful Burradoo, just a few minutes drive from Bowral.",
         image: "pin"
     },
     {
         title: "Fully Equipped Kitchen",
-        text: "text6",
+        text: "Premium appliances, coffe machine and a butler's pantry.",
         image: "kitchen"
     }
 ];
